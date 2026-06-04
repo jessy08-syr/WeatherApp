@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nimbus — Professional Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header wrapper">
+  <div class="header__content">
+    <a class="header__homelink" href="/">
+      <img class="header__logo" src="/assets/images/logo.svg" alt="Nimbus Weather" width="197" height="40" onerror="this.src='https://placehold.co/197x40?text=NIMBUS'">
+    </a>
+    <select class="dropdown" name="units" id="ddlUnits" aria-label="Temperature units">
+      <option value="C">🌡️ °C</option>
+      <option value="F">🌡️ °F</option>
+    </select>
+  </div>
+</header>
+
+<main id="main" class="main wrapper">
+  <section class="hero">
+    <div class="hero__content">
+      <h1 class="hero__title">How's the sky looking today?</h1>
+      <div class="hero__search">
+        <input class="hero__textbox" type="text" name="search" id="txtSearch" placeholder="London, Tokyo, Paris..." autocomplete="off">
+        <button id="btnSearch" class="hero__button" type="submit">Search ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="dashboard">
+    <section class="current">
+      <h2 class="visually-hidden">Current Weather</h2>
+      <div class="current__weather glass-panel">
+        <div class="current__location">
+          <div id="dvCityCountry" class="current__city">Berlin, Germany</div>
+          <div id="dvCurrDate" class="current__date">Tuesday, Aug 5, 2025</div>
+        </div>
+        <div class="current__info">
+          <img id="weatherIcon" class="current__icon" src="/assets/images/icon-sunny.webp" alt="weather icon" width="110" height="110">
+          <div class="current__temp"><span id="dvCurrTemp">--</span><span>°</span></div>
+        </div>
+      </div>
+      <div class="current__conditions">
+        <div class="block current__condition"><p class="current__condition-title">Feels Like</p><p class="current__condition-value"><span id="pFeelsLike">--</span>°</p></div>
+        <div class="block current__condition"><p class="current__condition-title">Humidity</p><p class="current__condition-value"><span id="pHumidity">--</span>%</p></div>
+        <div class="block current__condition"><p class="current__condition-title">Wind</p><p id="pWind" class="current__condition-value">--</p></div>
+        <div class="block current__condition"><p class="current__condition-title">Precipitation</p><p id="pPrecipitation" class="current__condition-value">--</p></div>
+      </div>
+    </section>
+
+    <section class="daily">
+      <h2 class="daily__title">7-Day Forecast</h2>
+      <div class="daily__forecast" id="dailyForecastContainer">
+        <div id="dvForecastDay1" class="block daily__day"></div>
+        <div id="dvForecastDay2" class="block daily__day"></div>
+        <div id="dvForecastDay3" class="block daily__day"></div>
+        <div id="dvForecastDay4" class="block daily__day"></div>
+        <div id="dvForecastDay5" class="block daily__day"></div>
+        <div id="dvForecastDay6" class="block daily__day"></div>
+        <div id="dvForecastDay7" class="block daily__day"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
